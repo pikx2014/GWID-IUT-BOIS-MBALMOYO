@@ -79,3 +79,21 @@ demoForm.addEventListener("submit", (e) => {
     formMessage.textContent = "✅ Merci ! Votre demande d'accès pilote GWID a bien été enregistrée.";
     demoForm.reset();
 });
+
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+
+
