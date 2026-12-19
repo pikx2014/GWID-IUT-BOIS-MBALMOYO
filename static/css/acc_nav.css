@@ -22,62 +22,54 @@ body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; b
 .logo-icon { font-size: 1.8rem; }
 .logo strong { display: block; font-size: 1.3rem; font-weight: 800; line-height: 1; }
 
-//* =========================================================
-   1. CORRECTION DES IMAGES (AFFICHAGE & TAILLE FLUIDE)
-   ========================================================= */
-img, svg, video {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    object-fit: cover;
-}
-
-/* Si votre image est dans un conteneur de bannière (hero) */
-.hero-image, .hero-visual, .card-image {
-    width: 100%;
-    min-height: 220px; /* Empêche l'image d'avoir une hauteur de 0px */
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-
 /* =========================================================
-   2. NAVIGATION FLUIDE (S'ADAPTE SANS CASSER SUR MOBILE)
+   RESPONSIVE DESIGN COMPLET (TABLETTE & MOBILE)
    ========================================================= */
-.nav-content {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    height: auto;
-    min-height: 75px;
-    padding: 10px 0;
-    gap: 12px;
+
+/* --- Tablettes et petits écrans PC (<= 992px) --- */
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-visual {
+        max-width: 650px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .cards-grid-3,
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
 }
 
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(10px, 2vw, 24px);
-}
-
-/* Sur petit écran, le menu passe proprement sous le logo */
-@media (max-width: 820px) {
+/* --- Mobiles (<= 768px) --- */
+@media (max-width: 768px) {
+    /* 1. Navigation Mobile */
     .menu-toggle {
         display: block;
         color: var(--primary);
-        padding: 6px 10px;
+        padding: 6px;
+        z-index: 1002;
     }
 
     .nav-links {
         display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
         width: 100%;
+        background: var(--white);
         flex-direction: column;
         align-items: stretch;
-        background: var(--white);
-        padding: 12px 0;
-        border-top: 1px solid var(--border);
+        gap: 0;
+        padding: 15px 20px 25px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.12);
+        z-index: 1001;
     }
 
     .nav-links.active {
@@ -85,28 +77,102 @@ img, svg, video {
     }
 
     .nav-links a {
-        padding: 12px 16px;
-        text-align: center;
+        padding: 13px 10px;
         border-bottom: 1px solid var(--bg-light);
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    .nav-links a:last-child {
+        border-bottom: none;
+    }
+
+    .nav-links .btn {
+        width: 100%;
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    /* 2. Bannière d'accueil (Hero) & Image */
+    .hero {
+        padding: 40px 0 60px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    .hero-img {
+        display: block;
+        width: 100%;
+        height: 260px; /* Hauteur adaptée au mobile */
+        object-fit: cover;
+    }
+
+    /* Évite que la carte flottante ne déborde hors de l'écran mobile */
+    .floating-card {
+        position: static;
+        margin-top: 15px;
+        width: 100%;
+    }
+
+    /* 3. Sections & Grilles en 1 colonne */
+    .section {
+        padding: 50px 0;
+    }
+
+    .section-header {
+        margin-bottom: 35px;
+    }
+
+    .section-header h2 {
+        font-size: 1.65rem;
+    }
+
+    .cards-grid-3,
+    .steps-grid,
+    .res-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card,
+    .step-card,
+    .price-card {
+        padding: 24px;
+    }
+
+    /* 4. Simulateur */
+    .simulator-box {
+        padding: 20px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group .btn {
+        width: 100%;
     }
 }
 
-/* =========================================================
-   3. GRILLES & TEXTES AUTO-ADAPTATIFS (SANS @MEDIA)
-   ========================================================= */
-h1 {
-    font-size: clamp(1.75rem, 4vw, 3rem);
-    line-height: 1.2;
-}
 
-h2 {
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
-}
-
-/* Toutes les grilles de cartes ou colonnes passent en 1 colonne sur mobile */
-.grid, .cards, .features-grid, .pricing-grid, .hero-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 24px;
-    align-items: center;
-}
