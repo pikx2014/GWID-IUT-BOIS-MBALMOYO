@@ -21,6 +21,72 @@ body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; b
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary); }
 .logo-icon { font-size: 1.8rem; }
 .logo strong { display: block; font-size: 1.3rem; font-weight: 800; line-height: 1; }
+
+/* =========================================
+   RESPONSIVE NAVIGATION (MOBILE & TABLETTE)
+   ========================================= */
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: block;
+        color: var(--primary);
+        padding: 8px;
+        z-index: 1001;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 75px; /* Hauteur exacte de votre .nav-content */
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 20px 25px;
+        border-bottom: 2px solid var(--border);
+        box-shadow: 0 15px 25px rgba(15, 23, 42, 0.1);
+        
+        /* Masqué par défaut avec animation fluide */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.25s ease-in-out;
+    }
+
+    /* Classe ajoutée au clic sur le bouton menu */
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links a {
+        padding: 14px 10px;
+        border-bottom: 1px solid var(--bg-light);
+        font-size: 1.05rem;
+        text-align: center;
+    }
+
+    .nav-links a:last-child {
+        border-bottom: none;
+        margin-top: 10px;
+    }
+
+    /* Boutons Connexion / S'inscrire pleine largeur sur mobile */
+    .nav-links .btn,
+    .nav-links a[href*="login"],
+    .nav-links a[href*="register"],
+    .nav-links a[href*="connexion"],
+    .nav-links a[href*="inscription"] {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        border-radius: var(--radius);
+        margin-top: 8px;
+    }
+}
+
 .logo small { font-size: 0.65rem; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
 .nav-links { display: flex; align-items: center; gap: 24px; }
 .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; }
