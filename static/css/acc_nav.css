@@ -22,73 +22,91 @@ body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; b
 .logo-icon { font-size: 1.8rem; }
 .logo strong { display: block; font-size: 1.3rem; font-weight: 800; line-height: 1; }
 
-/* =========================================
-   RESPONSIVE NAVIGATION (MOBILE & TABLETTE)
-   ========================================= */
-@media (max-width: 900px) {
+//* =========================================================
+   1. CORRECTION DES IMAGES (AFFICHAGE & TAILLE FLUIDE)
+   ========================================================= */
+img, svg, video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Si votre image est dans un conteneur de bannière (hero) */
+.hero-image, .hero-visual, .card-image {
+    width: 100%;
+    min-height: 220px; /* Empêche l'image d'avoir une hauteur de 0px */
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* =========================================================
+   2. NAVIGATION FLUIDE (S'ADAPTE SANS CASSER SUR MOBILE)
+   ========================================================= */
+.nav-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    height: auto;
+    min-height: 75px;
+    padding: 10px 0;
+    gap: 12px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 24px);
+}
+
+/* Sur petit écran, le menu passe proprement sous le logo */
+@media (max-width: 820px) {
     .menu-toggle {
         display: block;
         color: var(--primary);
-        padding: 8px;
-        z-index: 1001;
+        padding: 6px 10px;
     }
 
     .nav-links {
-        position: fixed;
-        top: 75px; /* Hauteur exacte de votre .nav-content */
-        left: 0;
+        display: none;
         width: 100%;
-        background: var(--white);
         flex-direction: column;
         align-items: stretch;
-        gap: 0;
-        padding: 15px 20px 25px;
-        border-bottom: 2px solid var(--border);
-        box-shadow: 0 15px 25px rgba(15, 23, 42, 0.1);
-        
-        /* Masqué par défaut avec animation fluide */
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-10px);
-        transition: all 0.25s ease-in-out;
+        background: var(--white);
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
     }
 
-    /* Classe ajoutée au clic sur le bouton menu */
     .nav-links.active {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
+        display: flex;
     }
 
     .nav-links a {
-        padding: 14px 10px;
+        padding: 12px 16px;
+        text-align: center;
         border-bottom: 1px solid var(--bg-light);
-        font-size: 1.05rem;
-        text-align: center;
-    }
-
-    .nav-links a:last-child {
-        border-bottom: none;
-        margin-top: 10px;
-    }
-
-    /* Boutons Connexion / S'inscrire pleine largeur sur mobile */
-    .nav-links .btn,
-    .nav-links a[href*="login"],
-    .nav-links a[href*="register"],
-    .nav-links a[href*="connexion"],
-    .nav-links a[href*="inscription"] {
-        display: block;
-        width: 100%;
-        text-align: center;
-        padding: 12px;
-        border-radius: var(--radius);
-        margin-top: 8px;
     }
 }
 
-.logo small { font-size: 0.65rem; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
-.nav-links { display: flex; align-items: center; gap: 24px; }
-.nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; }
-.nav-links a:hover { color: var(--primary-light); }
-.menu-toggle { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+/* =========================================================
+   3. GRILLES & TEXTES AUTO-ADAPTATIFS (SANS @MEDIA)
+   ========================================================= */
+h1 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+/* Toutes les grilles de cartes ou colonnes passent en 1 colonne sur mobile */
+.grid, .cards, .features-grid, .pricing-grid, .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+    align-items: center;
+}
