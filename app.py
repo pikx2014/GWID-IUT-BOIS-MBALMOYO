@@ -535,7 +535,6 @@ def action_scan():
 @app.route("/verification_utilisateurs")
 def verification_utilisateurs():
     conn = get_db_connection()
-    conn.execute()
     cur = conn.cursor()
 
     # Sélection stricte SANS mot_de_passe_hash
