@@ -1,0 +1,472 @@
+@media (max-width: 768px) {
+    .connect { padding: 30px 16px; }
+    .login-container { max-width: 440px; padding: 36px 28px; }
+}
+
+@media (max-width: 480px) {
+    .connect { padding: 16px 12px; }
+    .login-container {
+        padding: 26px 18px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+    .logo-circle { width: 52px; height: 52px; }
+    .login-header h2 { font-size: 1.45rem; }
+    .login-header p { font-size: 0.85rem; }
+    .gwid-input-wrapper { height: 44px; padding: 0 10px; }
+    .gwid-prefix-tag { font-size: 11px; padding: 3px 6px; }
+    .gwid-input, .input-wrapper input, .form-group select { font-size: 16px; }
+    .submit-btn { padding: 12px; font-size: 0.92rem; }
+    .form-footer-links { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+
+
+.gwid-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.gwid-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.gwid-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    padding: 0 12px;
+    height: 48px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* Effet au focus */
+.gwid-input-wrapper:focus-within {
+    border-color: #1b5e20;
+    box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.15);
+}
+
+/* États de validation */
+.gwid-input-wrapper.valid {
+    border-color: #2e7d32;
+    background-color: #f9fdf9;
+}
+
+.gwid-input-wrapper.invalid {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.gwid-prefix-icon {
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.gwid-input-wrapper:focus-within .gwid-prefix-icon {
+    color: #1b5e20;
+}
+
+.gwid-prefix-tag {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-right: 8px;
+    letter-spacing: 0.5px;
+    user-select: none;
+}
+
+.gwid-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+.gwid-input::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.gwid-action-btn {
+    background: #f3f4f6;
+    border: none;
+    color: #4b5563;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.gwid-action-btn:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.gwid-action-btn.hidden {
+    display: none;
+}
+
+.gwid-helper-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    min-height: 18px;
+}
+
+.gwid-helper {
+    color: #6b7280;
+}
+
+.gwid-status {
+    font-weight: 600;
+}
+
+.gwid-status.ok {
+    color: #1b5e20;
+}
+
+.gwid-status.err {
+    color: #dc2626;
+}
+
+
+
+
+
+
+
+/* === VARIABLES DE L'APPLICATION (Identiques à la page d'accueil) === */
+:root {
+    --primary: #14532d;
+    --primary-light: #16a34a;
+    --accent: #b45309;
+    --dark: #0f172a;
+    --text: #334155;
+    --text-light: #64748b;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --radius: 12px;
+}
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.form-group input, .form-group select {
+    width: 100%; padding: 10px 13px; border-radius: 8px;
+    border: 1px solid var(--border); font-size: 0.92rem; background: #f8fafc;
+}
+.form-group input[readonly] { background: #e2e8f0; color: #475569; cursor: not-allowed; }
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary-light); background: #fff; }
+.form-footer-links {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 0.88rem; color: #64748b;
+}
+
+.connect {
+    min-height: 100vh;
+    display: block;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f0fdf4 0%, var(--white) 60%);
+    color: var(--text);
+    line-height: 1.6;
+    /* Autorise le scroll vertical et bloque uniquement le débordement horizontal */
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    padding: 40px 20px; /* Ajoute de l'espace en haut et en bas lors du scroll */
+
+}
+
+/* Contient les formes floues pour qu'elles ne créent pas de scroll horizontal */
+.background-decor {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* === ÉLÉMENTS DÉCORATIFS (Tons verts de la charte) === */
+.background-decor .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+    z-index: 0;
+    opacity: 0.45;
+    animation: float 8s infinite ease-in-out alternate;
+}
+
+.shape-1 {
+    width: 350px;
+    height: 350px;
+    background: #bbf7d0; /* Vert pastel de .contact-box */
+    top: -80px;
+    left: -80px;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background: #dcfce7; /* Vert clair de .badge et .step-num */
+    bottom: -60px;
+    right: -60px;
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    width: 220px;
+    height: 220px;
+    background: var(--primary-light);
+    opacity: 0.15;
+    bottom: 15%;
+    left: 10%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-20px) scale(1.06); }
+}
+
+/* === CONTENEUR DU FORMULAIRE (Style .card & .floating-card) === */
+.login-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    margin-top: 40px;
+    margin-bottom: 40px;
+    margin: auto;
+}
+
+/* === EN-TÊTE ET LOGO === */
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo-circle {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 0 6px #dcfce7; /* Rappel du style .status-dot.green */
+}
+
+.logo-circle svg {
+    width: 30px;
+    height: 30px;
+    color: var(--white);
+}
+
+.login-header h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.login-header p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+/* === CHAMPS DE SAISIE === */
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    color: var(--primary-light);
+    pointer-events: none;
+}
+
+.input-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Harmonisé avec .demo-form input */
+.input-wrapper input {
+    width: 100%;
+    padding: 13px 45px 13px 46px;
+    background: var(--bg-light);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: var(--dark);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-light);
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    background: var(--white);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px #dcfce7;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    transition: color 0.2s;
+}
+
+.toggle-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.toggle-btn:hover {
+    color: var(--primary);
+}
+
+/* === OPTIONS & LIENS === */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    margin-bottom: 26px;
+    color: var(--text);
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: var(--primary-light);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* === BOUTON PRINCIPAL (Identique à .btn-primary de l'accueil) === */
+.submit-btn {
+    width: 100%;
+    padding: 14px 24px;
+    background: var(--primary);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.submit-btn:hover {
+    background: var(--primary-light);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+/* === MESSAGE DE RETOUR === */
+.form-message {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 20px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 520px) {
+    .login-container {
+        padding: 32px 24px;
+    }
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

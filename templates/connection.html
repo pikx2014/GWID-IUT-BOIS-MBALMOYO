@@ -1,0 +1,148 @@
+
+ {% extends "squelete.html"%}   
+
+
+ {% block content %}
+ <div class="connect">
+    <br>
+    <br>
+    
+    <link rel="stylesheet" href="static/css/conx_style.css">
+
+
+    <!-- Éléments décoratifs en arrière-plan (Tons Verts) -->
+    <div class="background-decor">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Carte principale du formulaire élargie -->
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <h2>Bienvenue</h2>
+            <p>Connectez-vous à votre espace sécurisé</p>
+        </div>
+
+        <!-- Formulaire POST sans action définie -->
+        <form id="loginForm" method="POST" action="{{url_for('gestion_des_profils_de_connection')}}">
+            
+            <!-- Champ Numéro de id utilisateur  -->
+<div class="gwid-field-group">
+    <label for="userIdInput" class="gwid-label">
+        Identifiant unique (ID Acteur)
+    </label>
+
+    <div class="gwid-input-wrapper" id="idWrapper">
+        <!-- Icône à gauche -->
+        <span class="gwid-prefix-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <circle cx="9" cy="10" r="2"></circle>
+                <path d="M15 8h2"></path>
+                <path d="M15 12h2"></path>
+                <path d="M7 16h10"></path>
+            </svg>
+        </span>
+
+        <!-- Préfixe fixe GWID -->
+        <span class="gwid-prefix-tag">GWID-</span>
+
+        <!-- Champ de saisie réel -->
+        <input 
+            type="text" 
+            id="userIdInput" 
+            name="identifiant" 
+            class="gwid-input" 
+            placeholder="001 ou MBM-042" 
+            maxlength="12" 
+            autocomplete="username" 
+            required
+        >
+
+        <!-- Bouton d'action rapide (Effacer / Coller) -->
+        <button type="button" id="clearIdBtn" class="gwid-action-btn hidden" title="Effacer l'identifiant">
+            &times;
+        </button>
+    </div>
+
+    <!-- Zone de retour / validation en direct -->
+    <div class="gwid-helper-row">
+        <span id="idHelperText" class="gwid-helper">Ex: 001 (votre numéro attribué après validation)</span>
+        <span id="idStatusBadge" class="gwid-status"></span>
+    </div>
+</div>
+
+             <div class="form-group">
+                            <label for="role">Profil / Rôle système (role) *</label>
+                            <select id="role" name="role" >
+                                <option value=""> Sélectionnez votre rôle </option>
+                                <option value="EXPLOITANT">EXPLOITANT (Exploitant forestier)</option>
+                                <option value="TRANSPORTEUR">TRANSPORTEUR (Transporteur de bois)</option>
+                                <option value="DEPOT">DEPOT (Gestionnaire de dépôt / parc)</option>
+                                <option value="NEGOCIANT">NEGOCIANT (Négociant / Scierie)</option>
+                                <option value="CONTROLEUR">CONTROLEUR (Agent de contrôle forestier)</option>
+                                <option value="ADMIN">ADMIN (Administrateur système)</option>
+                            </select>
+                        </div>
+
+            <!-- Champ Mot de passe -->
+            <div class="input-group">
+                <label for="password">Mot de passe</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </span>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Votre mot de passe" 
+                        required
+                    >
+                    <button type="button" id="togglePassword" class="toggle-btn" title="Afficher/Masquer">
+                        <!-- Icône Œil ouvert par défaut -->
+                        <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember"> Se souvenir de moi
+                </label>
+                <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="submit-btn">Se connecter</button>
+
+            <div class="form-footer-links">
+                    <span>Pas inscrit ? <a href="{{url_for('inscription')}}">S'inscrire</a></span>
+                    <a href="{{url_for('acceuille')}}">← Retour à l'accueil</a>
+            </div>
+            
+            <!-- Zone de message d'erreur ou de validation -->
+            <div id="formMessage" class="form-message"></div>
+        </form>
+    </div>
+
+    <script src="static/JS/cnx_java.js"></script>
+
+
+    </div>
+        <br>
+    <br>
+ {% endblock  %}

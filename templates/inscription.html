@@ -1,0 +1,121 @@
+{% extends "squelete.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="static/css/insc_formulaire.css">
+
+<link rel="stylesheet" href="static/css/insc_responsive.css">
+<br>
+<br>
+    <div class="auth-wrapper" class="inscription">
+        <!-- CONTENEUR VIDE CIBLE PAR JAVASCRIPT -->
+        <div id="carousel"></div>
+
+        <!-- FORMULAIRE COMPLET BASÉ SUR LA TABLE UTILISATEURS -->
+        <div class="form-section">
+            <div class="form-box">
+                <div class="brand">
+                    <span class="brand-icon">🌲</span>
+                    <div>
+                        <strong>GWID</strong>
+                        <small>GREEN WOOD ID</small>
+                    </div>
+                </div>
+
+                <h1>Créer un compte acteur</h1>
+                <p class="subtitle">Renseignez tous les champs de votre profil dans la base GWID.</p>
+
+                <form id="registerForm" method="POST"   action="{{url_for('demande_enregistrement')}}" >
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nom_complet">Nom complet (nom_complet) *</label>
+                            <input type="text" id="nom_complet" name="nom_complet" placeholder="Ex: Jean-Baptiste Mbarga" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entreprise">Entreprise / Structure (entreprise)</label>
+                            <input type="text" id="entreprise" name="entreprise" placeholder="Ex: Société Forestière du Nyong">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="telephone">Téléphone unique (telephone) *</label>
+                            <input type="tel" id="telephone" name="telephone" placeholder="+237 6XX XX XX XX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Profil / Rôle système (role) *</label>
+                            <select id="role" name="role" required>
+                                <option value="">-- Sélectionnez un rôle --</option>
+                                <option value="EXPLOITANT">EXPLOITANT (Exploitant forestier)</option>
+                                <option value="TRANSPORTEUR">TRANSPORTEUR (Transporteur de bois)</option>
+                                <option value="DEPOT">DEPOT (Gestionnaire de dépôt / parc)</option>
+                                <option value="NEGOCIANT">NEGOCIANT (Négociant / Scierie)</option>
+                                <option value="CONTROLEUR">CONTROLEUR (Agent de contrôle forestier)</option>
+                                <option value="ADMIN">ADMIN (Administrateur système)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+<!-- Champ Mot de passe -->
+<div class="form-group">
+    <label for="mot_de_passe">Mot de passe (mot_de_passe_hash) *</label>
+    <div class="password-wrapper">
+        <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+        <button type="button" class="toggle-pwd" data-target="mot_de_passe" aria-label="Afficher le mot de passe">
+            <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<!-- Champ Confirmer le mot de passe -->
+<div class="form-group">
+    <label for="confirm_mot_de_passe">Confirmer le mot de passe *</label>
+    <div class="password-wrapper">
+        <input type="password" id="confirm_mot_de_passe" name="confirm_mot_de_passe" required>
+        <button type="button" class="toggle-pwd" data-target="confirm_mot_de_passe" aria-label="Afficher le mot de passe">
+            <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="actif">Statut du compte (actif)</label>
+                            <select id="actif" name="actif">
+                                <option value="1" selected>1 — Compte actif (Par défaut)</option>
+                                <option value="0">0 — En attente de validation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date_creation">Date de création (date_creation)</label>
+                            <input type="text" id="date_creation" name="date_creation" readonly>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enregistrer dans la base GWID</button>
+                    <p id="registerFeedback" class="feedback"></p>
+                </form>
+
+                <div class="form-footer-links">
+                    <span>Déjà inscrit ? <a href="{{url_for('connect')}}">Se connecter</a></span>
+                    <a href="{{url_for('acceuille')}}">← Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/JS/inscription.js"></script>
+</div>
+<br><br>
+
+{% endblock %}
+
+

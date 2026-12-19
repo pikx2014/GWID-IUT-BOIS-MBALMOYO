@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWID Admin - Supervision & Gouvernance</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/ad_style.css">
+</head>
+<body>
+
+    <!-- BARRE LATÉRALE (SIDEBAR) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L4 12h5l-4 7h14l-4-7h5L12 2z"></path>
+                    <path d="M12 19v3"></path>
+                </svg>
+            </div>
+            <div>
+                <strong>GWID</strong>
+                <small>ADMINISTRATION</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-tab="inscriptions">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+                Demandes d'inscription
+                <span class="badge-count" id="pendingBadge">4</span>
+            </button>
+
+            <button class="nav-item" data-tab="alertes">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                Alertes & Anomalies IA
+                <span class="badge-count alert" id="alertBadge">2</span>
+            </button>
+
+            <button class="nav-item" data-tab="lots">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Supervision des Lots
+            </button>
+
+            <button class="nav-item" data-tab="utilisateurs">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Acteurs Validés
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{{url_for('inscription')}}" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Retour au site public
+            </a>
+        </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h1>Supervision Nyong-et-So'o & Export</h1>
+                <p>Centre de contrôle de traçabilité forestière et validation des acteurs</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="status-pill">
+                    <span class="dot"></span> Système & IA Actifs
+                </div>
+                <div class="avatar">AG</div>
+                <div>
+                    <strong>Admin GWID</strong>
+                    <span>Mbalmayo Central</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- CARTES KPI -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span>Demandes en attente</span>
+                    <div class="kpi-icon green">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <strong id="kpiPending">4</strong>
+                <small>Nouveaux comptes à vérifier</small>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span>Alertes Anomalies (IA)</span>
+                    <div class="kpi-icon red">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                </div>
+                <strong id="kpiAlerts">2</strong>
+                <small>Lots bloqués pour contrôle</small>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span>Volume Total Tracé</span>
+                    <div class="kpi-icon green">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <strong>291.6 m³</strong>
+                <small>Sur 12 lots enregistrés</small>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <span>Empreinte Carbone</span>
+                    <div class="kpi-icon amber">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <strong>1 234.1 kg</strong>
+                <small>Émissions CO₂ logistiques cumulées</small>
+            </div>
+        </section>
+
+        <!-- ONGLET 1 : DEMANDES D'INSCRIPTION -->
+        <section id="tab-inscriptions" class="tab-panel active">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Demandes d'inscription reçues (Table <code>demandes_inscription</code>)</h2>
+                        <p>Vérifiez l'identité et l'agrément de chaque acteur avant d'activer son accès à la plateforme.</p>
+                    </div>
+                    <select id="filterStatutDemande" class="filter-select">
+                        <option value="TOUS">Tous les statuts</option>
+                        <option value="EN_ATTENTE" selected>En attente</option>
+                        <option value="APPROUVEE">Approuvées</option>
+                        <option value="REJETEE">Rejetées</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom complet</th>
+                                <th>Entreprise</th>
+                                <th>Téléphone</th>
+                                <th>Rôle demandé</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Décision Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demandesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+       
+        <!-- ONGLET 2 : ALERTES & ANOMALIES IA -->
+        <section id="tab-alertes" class="tab-panel">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Alertes & Détection d'anomalies (Régression Logistique / GPS)</h2>
+                        <p>Lots signalés automatiquement pour détour d'itinéraire ou écart de cubage.</p>
+                    </div>
+                </div>
+
+                <div id="alertesList" class="alerts-grid"></div>
+            </div>
+        </section>
+
+        <!-- ONGLET 3 : SUPERVISION DES LOTS -->        <!-- ONGLET 3 : SUPERVISION DES LOTS -->
+        <section id="tab-lots" class="tab-panel">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Registre Global des Lots de Bois</h2>
+                        <p>Vue en temps réel de l'état et du statut de synchronisation des lots.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code Lot</th>
+                                <th>Essence</th>
+                                <th>Volume (m³)</th>
+                                <th>Origine</th>
+                                <th>Statut</th>
+                                <th>Sync</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lotsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 4 : ACTEURS VALIDÉS -->
+        <section id="tab-utilisateurs" class="tab-panel">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div>
+                        <h2>Acteurs Actifs sur la Plateforme (Table <code>utilisateurs</code>)</h2>
+                        <p>Comptes approuvés habilités à effectuer des opérations de traçabilité.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom complet</th>
+                                <th>Entreprise</th>
+                                <th>Téléphone</th>
+                                <th>Rôle</th>
+                                <th>État</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALE DE REJET D'INSCRIPTION -->
+    <div id="rejectModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Rejeter la demande d'inscription</h3>
+            <p id="rejectTargetName">Indiquez le motif officiel du rejet :</p>
+            <textarea id="rejectReason" rows="3" placeholder="Ex: Numéro de permis forestier (UFA/VC) invalide auprès du MINFOF..."></textarea>
+            <div class="modal-actions">
+                <button type="button" id="cancelRejectBtn" class="btn-secondary">Annuler</button>
+                <button type="button" id="confirmRejectBtn" class="btn-danger">Confirmer le rejet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="toast"></div>
+    <script>
+            const AdminState = {{ admin_state | tojson | safe }} ;  
+    </script>
+    <!-- SCRIPTS DÉCOUPÉS -->
+    <script src="static/JS/AD_script.js">
+      
+    </script>
+  
+</body>
+</html>

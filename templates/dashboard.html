@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWID — Espace Opérationnel ({{ user.role }})</title>
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body data-user-id="{{ user.id_utilisateur }}" data-user-role="{{ user.role }}">
+
+    <!-- === BARRE SUPÉRIEURE === -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="logo-gwid">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L3 9h3v11h12V9h3L12 2z"/><path d="M12 22v-6"/></svg>
+            </div>
+            <div>
+                <strong class="brand-title">GWID</strong>
+                <small class="brand-sub">MBALMAYO • TRAÇABILITÉ</small>
+            </div>
+            <div class="search-box">
+                <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchInput" placeholder="Rechercher un lot, une essence, un acteur...">
+            </div>
+        </div>
+
+        <nav class="topbar-center">
+            <button type="button" class="nav-tab active" data-filter="ALL">
+                <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Tous les flux</span>
+            </button>
+            <button type="button" class="nav-tab" data-filter="EN_TRANSIT">
+                <svg class="icon-svg" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                <span>En Transit ({{ stats.en_transit or 0 }})</span>
+            </button>
+            <button type="button" class="nav-tab" data-filter="ALERTE">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Alertes ({{ stats.bloques or 0 }})</span>
+            </button>
+        </nav>
+
+        <div class="topbar-right">
+            <div class="user-pill">
+                <div class="avatar">{{ user.nom_complet[0] }}</div>
+                <div class="user-meta">
+                    <span class="user-name">{{ user.nom_complet }}</span>
+                    <span class="badge-role role-{{ user.role | lower }}">{{ user.role }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- === CONTENEUR PRINCIPAL 3 COLONNES === -->
+    <main class="main-layout">
+
+        <!-- 1. COLONNE GAUCHE : PROFIL, ACTIONS PAR POSTE & KPI -->
+        <aside class="sidebar-left">
+            <div class="menu-item profile-summary">
+                <div class="avatar lg">{{ user.nom_complet[0] }}</div>
+                <div>
+                    <strong>{{ user.nom_complet }}</strong>
+                    <small>{{ user.entreprise or 'Acteur indépendant' }}</small>
+                </div>
+            </div>
+
+            <hr>
+            <h4 class="section-title">Opérations autorisées ({{ user.role }})</h4>
+
+            {% if user.role in ['EXPLOITANT', 'ADMIN'] %}
+            <button type="button" class="menu-item" onclick="openModal('scanModal', 'CHARGEMENT')">
+                <svg class="icon-svg text-green" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                Chargement sur grumier
+            </button>
+            {% endif %}
+
+            {% if user.role in ['EXPLOITANT', 'TRANSPORTEUR', 'ADMIN'] %}
+            <button type="button" class="menu-item" onclick="openModal('scanModal', 'DEPART_TRANSPORT')">
+                <svg class="icon-svg text-blue" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Départ transport
+            </button>
+            {% endif %}
+
+            {% if user.role in ['TRANSPORTEUR', 'DEPOT', 'ADMIN'] %}
+            <button type="button" class="menu-item" onclick="openModal('scanModal', 'ARRIVEE_DEPOT')">
+                <svg class="icon-svg text-green" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Arrivée au dépôt / parc
+            </button>
+            {% endif %}
+
+            {% if user.role in ['DEPOT', 'NEGOCIANT', 'ADMIN'] %}
+            <button type="button" class="menu-item" onclick="openModal('scanModal', 'TRANSFORMATION')">
+                <svg class="icon-svg text-purple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Mise en transformation
+            </button>
+            {% endif %}
+
+            {% if user.role in ['NEGOCIANT', 'ADMIN'] %}
+            <button type="button" class="menu-item" onclick="openModal('scanModal', 'LIVRAISON_FINALE')">
+                <svg class="icon-svg text-green" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Livraison finale / Port
+            </button>
+            {% endif %}
+
+            {% if user.role in ['CONTROLEUR', 'ADMIN'] %}
+            <button type="button" class="menu-item alert-action" onclick="openModal('scanModal', 'CONTROLE_ROUTIER')">
+                <svg class="icon-svg text-danger" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Contrôle routier / Bloquer lot
+            </button>
+            {% endif %}
+
+            {% if user.role == 'ADMIN' %}
+            <hr>
+            <a href="{{ url_for('adminHome') }}" class="menu-item admin-shortcut">
+                <svg class="icon-svg text-purple" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Administration &amp; Validations
+            </a>
+            {% endif %}
+
+            <hr>
+            <h4 class="section-title">Indicateurs Mbalmayo</h4>
+            <div class="kpi-card">
+                <div class="kpi-row">
+                    <span>Lots enregistrés :</span>
+                    <strong>{{ stats.total_lots or 0 }}</strong>
+                </div>
+                <div class="kpi-row">
+                    <span>Volume total suivi :</span>
+                    <strong>{{ stats.volume_total or 0 }} m³</strong>
+                </div>
+                <div class="kpi-row">
+                    <span>Lots en transit :</span>
+                    <strong>{{ stats.en_transit or 0 }}</strong>
+                </div>
+                <div class="kpi-row">
+                    <span>Lots bloqués (Alerte) :</span>
+                    <strong class="text-danger">{{ stats.bloques or 0 }}</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. COLONNE CENTRALE : SITES & FIL D'ACTUALITÉ -->
+        <section class="feed-center">
+
+            <!-- Sites & Parcelles (Rendu serveur) -->
+            <div class="stories-bar">
+                {% for site in sites %}
+                <div class="story-card">
+                    <span class="story-type">{{ site.type_site.replace('_', ' ') }}</span>
+                    <strong class="story-name">{{ site.nom_site }}</strong>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Boîte d'action rapide adaptée au poste -->
+            <div class="card composer-card">
+                <div class="composer-top">
+                    <div class="avatar">{{ user.nom_complet[0] }}</div>
+                    <button type="button" class="composer-trigger" onclick="openModal('scanModal')">
+                        Enregistrer un scan GPS ou un mouvement de lot, {{ user.nom_complet.split(' ')[0] }} ?
+                    </button>
+                </div>
+                <hr>
+                <div class="composer-actions">
+                    {% if user.role in ['EXPLOITANT', 'ADMIN'] %}
+                    <button type="button" onclick="openModal('scanModal', 'CHARGEMENT')">
+                        <svg class="icon-svg sm text-green" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                        Chargement
+                    </button>
+                    {% endif %}
+
+                    {% if user.role in ['TRANSPORTEUR', 'DEPOT', 'ADMIN'] %}
+                    <button type="button" onclick="openModal('scanModal', 'ARRIVEE_DEPOT')">
+                        <svg class="icon-svg sm text-green" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Arrivée Dépôt
+                    </button>
+                    {% endif %}
+
+                    {% if user.role in ['CONTROLEUR', 'ADMIN'] %}
+                    <button type="button" onclick="openModal('scanModal', 'CONTROLE_ROUTIER')">
+                        <svg class="icon-svg sm text-danger" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        Signaler Alerte
+                    </button>
+                    {% endif %}
+
+                    {% if user.role == 'NEGOCIANT' %}
+                    <button type="button" onclick="openModal('scanModal', 'LIVRAISON_FINALE')">
+                        <svg class="icon-svg sm text-green" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Livraison Export
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Fil chronologique des mouvements et scans GPS (Rendu serveur) -->
+            {% for item in fil_activite %}
+            <article class="card post-card {% if item.alerte_incoherence == 1 or item.statut_actuel == 'BLOQUE' %}post-alert{% endif %}"
+                     data-statut="{{ item.statut_actuel }}"
+                     data-alerte="{{ item.alerte_incoherence }}"
+                     data-search="{{ item.code_lot_unique }} {{ item.essence }} {{ item.acteur_nom }} {{ item.site_arrivee or '' }}">
+
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="avatar">{{ item.acteur_nom[0] }}</div>
+                        <div>
+                            <div class="author-line">
+                                <strong>{{ item.acteur_nom }}</strong>
+                                <span class="badge-role">{{ item.acteur_role }}</span>
+                            </div>
+                            <span class="post-time">{{ item.horodatage_scan }} • {{ item.acteur_entreprise or 'Acteur GWID' }}</span>
+                        </div>
+                    </div>
+                    <span class="status-pill status-{{ item.statut_actuel | lower }}">
+                        {{ item.statut_actuel.replace('_', ' ') }}
+                    </span>
+                </div>
+
+                <div class="action-banner">
+                    <strong>{{ item.action_type.replace('_', ' ') }}</strong> — Lot <strong>{{ item.code_lot_unique }}</strong> ({{ item.essence }}, {{ item.volume_m3 }} m³)
+                </div>
+
+                {% if item.commentaire_controle %}
+                <p class="post-comment">{{ item.commentaire_controle }}</p>
+                {% endif %}
+
+                <div class="post-meta-grid">
+                    <div class="meta-item">
+                        <svg class="icon-svg xs" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span><strong>GPS :</strong> {{ item.latitude_scan }}, {{ item.longitude_scan }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="icon-svg xs" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        <span><strong>Véhicule :</strong> {{ item.immatriculation_vehicule or 'Non renseigné' }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="icon-svg xs" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        <span><strong>Destination :</strong> {{ item.site_arrivee or 'Non spécifiée' }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <svg class="icon-svg xs" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        <span><strong>Impact CO₂ :</strong> {{ item.emission_co2_estimee_kg }} kg</span>
+                    </div>
+                </div>
+
+                <div class="post-footer">
+                    <button type="button" class="post-btn" onclick="focusChatWithLot('{{ item.code_lot_unique }}')">
+                        <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Discuter de ce lot dans le tchat
+                    </button>
+                </div>
+            </article>
+            {% else %}
+            <div class="card">
+                <p>Aucun mouvement enregistré pour le moment.</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- 3. COLONNE EXTRÊME DROITE : BASCULE FLEX + CARTE & TCHAT -->
+<!-- Bouton flottant pour réafficher le panneau droit lorsqu'il est masqué -->
+<button type="button" id="btnRestoreSidebar" class="btn-restore-sidebar hidden" title="Afficher le Tchat et la Carte">
+    <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Tchat / Carte</span>
+</button>
+
+<aside id="sidebarRight" class="sidebar-right">
+    <!-- Trois boutons toujours visibles en display: flex -->
+    <div class="right-switcher">
+        <button type="button" id="btnShowChat" class="switch-btn active">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Tchat Global <span id="unreadBadge" class="unread-badge hidden">0</span>
+        </button>
+        <button type="button" id="btnShowMap" class="switch-btn">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            Carte Satellite
+        </button>
+        <!-- Bouton de masquage intégré dans le même flex -->
+        <button type="button" id="btnHideSidebar" class="switch-btn btn-hide-sidebar" title="Masquer le panneau">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        </button>
+    </div>
+
+    <!-- Vue 1 : Tchat Global -->
+    <div id="chatView" class="panel-view">
+        <div class="panel-header-bar chat-bg">
+            <div>
+                <h3>Tchat Global GWID</h3>
+                <small>Réseau direct acteurs &amp; contrôleurs</small>
+            </div>
+            <span class="online-dot" title="Connecté"></span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            {% for msg in messages %}
+            <div class="chat-bubble {% if msg.id_utilisateur == user.id_utilisateur %}mine{% endif %}" data-msg-id="{{ msg.id_msg }}">
+                <div class="chat-meta">
+                    <strong>{{ msg.nom_complet }}</strong>
+                    <span class="mini-role">{{ msg.role }}</span>
+                </div>
+                <p>{{ msg.contenu }}</p>
+                <span class="chat-time">{{ msg.heure[11:16] }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <form id="chatForm" class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Écrire un message au réseau..." autocomplete="off" required>
+            <button type="submit" title="Envoyer">
+                <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- Vue 2 : Carte Satellite -->
+    <div id="mapView" class="panel-view hidden">
+        <div class="panel-header-bar map-bg">
+            <div>
+                <h3>Carte Satellite SIG</h3>
+                <small id="gpsStatusText">Sites GWID &amp; position GPS</small>
+            </div>
+            <button type="button" id="recenterMapBtn" class="btn-recenter" title="Recentrer sur ma position">
+                <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+        </div>
+        <div id="userMap" class="sidebar-map-container"></div>
+    </div>
+</aside>
+
+    </main>
+
+    <!-- === MODALE D'ENREGISTREMENT DE MOUVEMENT / SCAN GPS === -->
+    <div id="scanModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Nouveau Mouvement / Scan GPS</h3>
+                <button type="button" class="close-btn" onclick="closeModal('scanModal')" aria-label="Fermer">
+                    <svg class="icon-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <form action="{{ url_for('action_scan') }}" method="POST" class="modal-form">
+                <input type="hidden" name="latitude" id="gpsLat">
+                <input type="hidden" name="longitude" id="gpsLng">
+
+                <label for="id_lot">Lot de bois concerné *</label>
+                <select name="id_lot" id="id_lot" required>
+                    {% for lot in lots %}
+                    <option value="{{ lot.id_lot }}">
+                        {{ lot.code_lot_unique }} — {{ lot.essence }} ({{ lot.statut_actuel }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label for="modalActionType">Type d'opération *</label>
+                <select name="action_type" id="modalActionType" required>
+                    {% if user.role in ['EXPLOITANT', 'ADMIN'] %}
+                    <option value="CHARGEMENT">Chargement sur grumier</option>
+                    {% endif %}
+                    {% if user.role in ['EXPLOITANT', 'TRANSPORTEUR', 'ADMIN'] %}
+                    <option value="DEPART_TRANSPORT">Départ transport</option>
+                    {% endif %}
+                    {% if user.role in ['TRANSPORTEUR', 'DEPOT', 'ADMIN'] %}
+                    <option value="ARRIVEE_DEPOT">Arrivée au dépôt / scierie</option>
+                    {% endif %}
+                    {% if user.role in ['DEPOT', 'NEGOCIANT', 'ADMIN'] %}
+                    <option value="TRANSFORMATION">Mise en transformation</option>
+                    {% endif %}
+                    {% if user.role in ['CONTROLEUR', 'ADMIN'] %}
+                    <option value="CONTROLE_ROUTIER">Contrôle routier / Blocage alerte</option>
+                    {% endif %}
+                    {% if user.role in ['NEGOCIANT', 'ADMIN'] %}
+                    <option value="LIVRAISON_FINALE">Livraison finale / Port</option>
+                    {% endif %}
+                </select>
+
+                <label for="id_site_arrivee">Site de destination / contrôle *</label>
+                <select name="id_site_arrivee" id="id_site_arrivee" required>
+                    {% for site in sites %}
+                    <option value="{{ site.id_site }}">
+                        {{ site.nom_site }} ({{ site.type_site.replace('_', ' ') }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                {% if user.role in ['EXPLOITANT', 'TRANSPORTEUR', 'CONTROLEUR', 'ADMIN'] %}
+                <label for="immatriculation">Immatriculation véhicule</label>
+                <input type="text" name="immatriculation" id="immatriculation" placeholder="Ex: CE-4521-AB">
+                {% endif %}
+
+                <label for="commentaire">Observation / Commentaire de contrôle</label>
+                <textarea name="commentaire" id="commentaire" rows="3" placeholder="Détails du chargement, contrôle routier ou réception..."></textarea>
+
+                <button type="submit" class="btn-submit">Enregistrer sur le réseau GWID</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Leaflet JS & Script principal du Dashboard -->
+    <script src="https://unpkg.com"></script>
+    <script src="{{ url_for('static', filename='JS/dashbord.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWID - Green Wood ID | Traçabilité Intelligente du Bois au Cameroun</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/acc_nav.css">
+    <link rel="stylesheet" href="static/css/acc_contact.css">
+    <link rel="stylesheet" href="static/css/acc_footer.css">
+    <link rel="stylesheet" href="static/css/acc_hero.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-icon" style="display:flex;align-items:center;color:var(--primary-light);">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L4 12h5l-4 7h14l-4-7h5L12 2z"></path>
+                        <path d="M12 19v3"></path>
+                    </svg>
+                </span>
+                <div>
+                    <strong>GWID</strong>
+                    <small>GREEN WOOD ID</small>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#enjeux">Enjeux</a>
+                <a href="#solution">Solution</a>
+                <a href="#verifier">Vérifier un Lot</a>
+                <a href="#impact">Impact & EUDR</a>
+                <a href="#offres">Offres</a>
+                <!-- Liens Connexion & Inscription -->
+                <a href="{{url_for('connect')}}" style="color:var(--primary);font-weight:600;">Connexion</a>
+                <a href="{{url_for('inscription')}}" class="btn btn-primary btn-sm">S'inscrire</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="badge" style="display:inline-flex;align-items:center;gap:8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Innovation Forestière • Pilote Mbalmayo
+                </span>
+
+                <h1>Avec GWID, on ne suit pas seulement du bois. <span>On suit la confiance.</span></h1>
+                <p>La première plateforme intelligente de traçabilité des flux de bois au Cameroun. Fonctionne <strong>100% hors connexion</strong> en forêt, géolocalise chaque étape par QR code et garantit la conformité internationale (EUDR, APV-FLEGT).</p>
+
+                <div class="hero-actions">
+                    <a href="{{url_for('verification_utilisateurs')}}" class="btn btn-primary">vérifivations des utlisateurs valides </a>
+                    <a href="{{url_for('connect')}}" class="btn btn-outline">Se connecter</a>
+                    <a href="#verifier" class="btn btn-outline" style="border-color:var(--border);color:var(--text);">Tester le scan QR</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>&lt; 30 sec</strong>
+                        <span>Contrôle d'un lot</span>
+                    </div>
+                    <div>
+                        <strong>100% Offline</strong>
+                        <span>Zéro perte en forêt</span>
+                    </div>
+                    <div>
+                        <strong>-80%</strong>
+                        <span>D'erreurs de saisie</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img src="static/images/GWD/forestier.jpg" alt="Technicien forestier scannant un lot de bois à Mbalmayo" class="hero-img">
+                <div class="floating-card">
+                    <span class="status-dot green"></span>
+                
+                    <div >
+                        <strong style="display:block;font-size:0.9rem;color:var(--dark);">Lot #GWID-2026-MBM-0001</strong>
+                        <span style="font-size:0.8rem;color:var(--text-light);">Essence : Ayous (24.5 m³) • Légalité Vérifiée</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENJEUX -->
+    <section id="enjeux" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Problématique & Enjeux</span>
+                <h2>De la forêt de Mbalmayo au port de Douala : finissez-en avec l'opacité</h2>
+                <p>Les cahiers papier et fichiers Excel isolés exposent la filière aux pertes de données, litiges et blocages à l'export.</p>
+            </div>
+
+            <div class="cards-grid-3">
+                <div class="card">
+                    <div class="card-icon" style="color:var(--primary-light);">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Fini les doubles saisies</h3>
+                    <p>Un lot n'est plus enregistré 4 fois avec des volumes différents. Une seule identité numérique accompagne le bois de l'abattage à la scierie.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon" style="color:var(--primary-light);">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                    </div>
+                    <h3>Zéro réseau ? Aucun problème</h3>
+                    <p>Conçue pour les zones enclavées du Cameroun : enregistrez et scannez sans internet, la synchronisation se fait automatiquement dès le retour du signal.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon" style="color:var(--primary-light);">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <h3>Accès aux marchés internationaux</h3>
+                    <p>Un bois sans origine prouvée devient invendable. GWID génère instantanément les preuves exigées par le règlement européen <strong>EUDR</strong>, FSC et APV-FLEGT.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">1 Lot = 1 QR Code = 1 Histoire Complète</span>
+                <h2>Une plateforme intégrée en 3 piliers</h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <h3>Application Mobile Android</h3>
+                    <p>Interface ergonomique pensée pour le terrain. Enregistrement de l'essence, volume, permis, photos et scan rapide avec géolocalisation GPS automatique.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <h3>Étiquettes QR Résistantes</h3>
+                    <p>Génération d'un QR code unique et infalsifiable fixé sur chaque lot, résistant à l'eau, à la boue et à la poussière des chantiers.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <h3>Tableau de Bord Web & SIG</h3>
+                    <p>Suivi cartographique des stocks en temps réel, alertes automatiques en cas de détour d'itinéraire et export des rapports PDF officiels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- VERIFIER UN LOT -->
+    <section id="verifier" class="section bg-dark">
+        <div class="container">
+            <div class="section-header light">
+                <span class="subtitle">Démonstration Interactive • Mode Contrôleur</span>
+                <h2>Vérifiez l'historique d'un lot en temps réel</h2>
+                <p>Testez la rapidité de recherche GWID avec les lots pilotes enregistrés dans notre base de données.</p>
+            </div>
+
+            <div class="simulator-box">
+                <label for="lotInput" style="font-size:0.9rem;color:#cbd5e1;font-weight:500;">Entrez un numéro de lot ou cliquez sur un exemple :</label>
+                <div class="input-group">
+                    <input type="text" id="lotInput" placeholder="Ex: GWID-2026-MBM-0001" value="GWID-2026-MBM-0001">
+                    <button type="button" id="verifyBtn" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Scanner / Vérifier
+                    </button>
+                </div>
+
+                <div class="quick-samples">
+                    <span>Exemples rapides :</span>
+                    <button type="button" class="sample-chip" data-lot="GWID-2026-MBM-0001">GWID-2026-MBM-0001 (Conforme)</button>
+                    <button type="button" class="sample-chip" data-lot="GWID-2026-MBM-0006">GWID-2026-MBM-0006 (Alerte Détour)</button>
+                    <button type="button" class="sample-chip" data-lot="GWID-2026-MBM-0007">GWID-2026-MBM-0007 (Export Douala)</button>
+                </div>
+
+                <div id="simulatorResult" class="simulator-result" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT & EUDR -->
+    <section id="impact" class="section">
+        <div class="container env-grid">
+            <div>
+                <span class="subtitle">Transition Écologique & Finance Verte</span>
+                <h2>Mesurez l'empreinte carbone de chaque transport</h2>
+                <p style="margin-top:12px;">GWID ne se limite pas à la logistique : chaque trajet enregistré calcule la distance parcourue, le volume transporté et les émissions de CO₂ associées.</p>
+
+                <ul class="check-list">
+                    <li><strong>Lutte contre le bois illégal :</strong> Tout lot sans QR code devient immédiatement identifiable lors des contrôles.</li>
+                    <li><strong>Bilan Carbone Logistique :</strong> Calcul automatisé des émissions par lot pour les audits environnementaux.</li>
+                    <li><strong>Valorisation Crédits Carbone :</strong> Données fiables prouvant le respect des quotas et la gestion durable des parcelles.</li>
+                </ul>
+            </div>
+
+            <div class="env-card-highlight">
+                <div class="carbon-stat">
+                    <h3>1 Tonne de carbone</h3>
+                    <p>contenue dans le bois libère <strong>3,67 tonnes de CO₂</strong> si elle est brûlée. La traçabilité protège ce stock forestier sur pied.</p>
+                </div>
+                <div class="badges-row">
+                    <span class="norm-badge">EUDR Ready</span>
+                    <span class="norm-badge">APV-FLEGT</span>
+                    <span class="norm-badge">FSC / PEFC</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFRES / TARIFS -->
+    <section id="offres" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">Tarification Transparente</span>
+                <h2>Une solution accessible adaptée à chaque acteur</h2>
+                <p>Des tarifs pensés pour moderniser aussi bien les petits exploitants que les grands groupes forestiers.</p>
+            </div>
+
+            <div class="cards-grid-3">
+                <div class="price-card">
+                    <h3>Exploitant & Transporteur</h3>
+                    <div class="price">15 000 FCFA <span>/ mois</span></div>
+                    <p style="color:var(--text-light);font-size:0.9rem;">Idéal pour démarrer la traçabilité terrain et sécuriser ses chargements.</p>
+                    <ul>
+                        <li>✔ Application mobile hors connexion</li>
+                        <li>✔ Jusqu'à 50 lots tracés / mois</li>
+                        <li>✔ Géolocalisation GPS & Historique</li>
+                        <li>✔ Support technique local</li>
+                    </ul>
+                    <a href="{{url_for('inscription')}}" class="btn btn-outline full-width">Choisir cette offre</a>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="popular-tag">Le plus choisi</span>
+                    <h3>Dépôt & Scierie</h3>
+                    <div class="price">35 000 FCFA <span>/ mois</span></div>
+                    <p style="color:var(--text-light);font-size:0.9rem;">Gestion complète des stocks, entrées/sorties et tableaux de bord.</p>
+                    <ul>
+                        <li>✔ Lots illimités & multi-utilisateurs</li>
+                        <li>✔ Tableau de bord Web & Carte SIG</li>
+                        <li>✔ Alertes de blocage & détours</li>
+                        <li>✔ Rapports PDF de traçabilité</li>
+                    </ul>
+                    <a href="{{url_for('inscription')}}l" class="btn btn-primary full-width">Démarrer maintenant</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Exportateur & Grand Compte</h3>
+                    <div class="price">50 000 FCFA <span>/ mois</span></div>
+                    <p style="color:var(--text-light);font-size:0.9rem;">Conformité internationale complète et calcul d'empreinte carbone.</p>
+                    <ul>
+                        <li>✔ Certificats conformes EUDR / FLEGT</li>
+                        <li>✔ Bilan carbone logistique par lot</li>
+                        <li>✔ Pack étiquettes QR haute résistance</li>
+                        <li>✔ Formation sur site incluse</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline full-width">Contacter l'équipe</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / DEMO -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-box">
+                <div>
+                    <span class="subtitle">Rejoignez le mouvement</span>
+                    <h2>Prêt à digitaliser vos flux de bois ?</h2>
+                    <p style="margin-top:10px;">Rejoignez le réseau pilote à <strong>Mbalmayo</strong> ou planifiez une démonstration pour votre entreprise forestière.</p>
+                    <p style="margin-top:16px;font-size:0.9rem;">
+                        Déjà inscrit ? <a href="{{url_for('connect')}}" style="color:var(--primary-light);font-weight:600;text-decoration:underline;">Accédez directement à votre espace</a>.
+                    </p>
+                </div>
+
+                <form id="demoForm" class="demo-form">
+                    <input type="text" placeholder="Nom complet ou Société" required>
+                    <input type="tel" placeholder="Numéro de téléphone (WhatsApp)" required>
+                    <select required>
+                        <option value="">Votre profil...</option>
+                        <option value="exploitant">Exploitant Forestier</option>
+                        <option value="transporteur">Transporteur</option>
+                        <option value="scierie">Gestionnaire de Dépôt / Scierie</option>
+                        <option value="exportateur">Négociant / Exportateur</option>
+                        <option value="administration">Administration / Contrôle</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Demander un accès pilote</button>
+                    <div id="demoFormMsg" class="form-msg"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <strong>GWID - Green Wood ID</strong>
+                    <p>Infrastructure de confiance pour la filière bois camerounaise. Projet développé à Mbalmayo, Cameroun.</p>
+                </div>
+
+                <div>
+                    <h4>Navigation</h4>
+                    <a href="#enjeux">Enjeux</a>
+                    <a href="#solution">Solution</a>
+                    <a href="#verifier">Vérifier un lot</a>
+                    <a href="#offres">Tarifs</a>
+                    <a href="connexion.html">Connexion</a>
+                    <a href="inscription.html">Inscription</a>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+                    <p style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Mbalmayo / Yaoundé, Cameroun
+                    </p>
+                    <p style="display:flex;align-items:center;gap:8px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        contact@greenwood-id.cm
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 GWID (Green Wood ID) — Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/JS/acc_lots.js"></script>
+        <script src="static/JS/acc_menu.js"></script>
+</body>
+</html>

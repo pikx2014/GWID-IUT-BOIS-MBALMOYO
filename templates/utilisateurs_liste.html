@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWID — Annuaire & Vérification des Acteurs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/utilisateurs_liste.css') }}">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="brand">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+            </svg>
+            <span>GWID • Vérification des Acteurs</span>
+        </div>
+        <nav class="top-actions">
+            <a href="{{ url_for('connect') }}" class="btn-nav">connection</a>
+            <a href="{{ url_for('acceuille') }}" class="btn-nav btn-outline">Accueil</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- En-tête explicatif -->
+        <section class="header-card">
+            <div>
+                <h1>Registre des Utilisateurs Validés</h1>
+              <p>Vérifiez l’habilitation officielle d’un acteur de la filière bois et sa validation par un administrateur GWID.</p>
+
+            </div>
+            <div class="stats-pill">
+                <span id="total-count">{{ utilisateurs|length }}</span> acteur(s) affiché(s)
+            </div>
+        </section>
+
+        <!-- Barre de recherche par ID -->
+        <section class="search-section">
+            <div class="search-box">
+                <label for="search-id">Rechercher par ID Utilisateur :</label>
+                <div class="input-wrapper">
+                    <span class="prefix">GWID-</span>
+                    <input 
+                        type="text" 
+                        id="search-id" 
+                        placeholder="Ex: 1, 004 ou GWID-7..." 
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clear-search" title="Effacer la recherche" hidden>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-role">
+                <label for="filter-role-select">Filtrer par rôle :</label>
+                <select id="filter-role-select">
+                    <option value="">Tous les rôles</option>
+                    <option value="EXPLOITANT">Exploitant</option>
+                    <option value="TRANSPORTEUR">Transporteur</option>
+                    <option value="DEPOT">Dépôt</option>
+                    <option value="NEGOCIANT">Négociant</option>
+                    <option value="CONTROLEUR">Contrôleur</option>
+                    <option value="ADMIN">Administrateur</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Tableau des utilisateurs -->
+        <section class="table-wrapper">
+            <table id="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom complet</th>
+                        <th>Entreprise</th>
+                        <th>Téléphone</th>
+                        <th>Rôle</th>
+                        <th>Validation Admin</th>
+                        <th>Date création</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody">
+                    {% for u in utilisateurs %}
+                    <tr data-id="{{ u.id_utilisateur }}" data-role="{{ u.role }}">
+                        <td class="col-id" data-label="ID">
+                           <span class="badge-id">GWID-{{ "%04d"|format(u.id_utilisateur) }}</span>
+
+                        </td>
+                        <td class="col-name" data-label="Nom complet">
+                            <strong>{{ u.nom_complet }}</strong>
+                        </td>
+<td data-label="Entreprise">
+    {% if u.entreprise %}
+        {{ u.entreprise }}
+    {% else %}
+        Non renseignée
+    {% endif %}
+</td>
+                        <td data-label="Téléphone" class="col-tel">
+                            {{ u.telephone }}
+                        </td>
+                        <td data-label="Rôle">
+                            <span class="role-badge role-{{ u.role|lower }}">{{ u.role }}</span>
+                        </td>
+                        <td data-label="Validation Admin">
+                            {% if u.actif == 1 %}
+                                <div class="status-valid">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                        <polyline points="22 4 12 14.01 9 11.01"/>
+                                    </svg>
+                                    <span>Compte Validé</span>
+                                </div>
+                                {% if u.nom_validateur %}
+                                    <small class="validator-info">Par {{ u.nom_validateur }}</small>
+                                {% else %}
+                                    <small class="validator-info">Validé par Administration</small>
+                                {% endif %}
+                            {% else %}
+                                <div class="status-inactive">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="15" y1="9" x2="9" y2="15"/>
+                                        <line x1="9" y1="9" x2="15" y2="15"/>
+                                    </svg>
+                                    <span>Suspendu / Non actif</span>
+                                </div>
+                            {% endif %}
+                        </td>
+                        <td data-label="Date création" class="col-date">
+                            {{ u.date_creation[:16] if u.date_creation else "" }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Message si aucun résultat -->
+            <div id="no-result" class="empty-state" hidden>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <p>Aucun utilisateur trouvé avec cet identifiant.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="static/JS/utilisateurs_liste.js"></script>
+</body>
+</html>
