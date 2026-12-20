@@ -46,30 +46,6 @@ sampleChips.forEach(chip => {
     });
 });
 
-
-    document.addEventListener('DOMContentLoaded', () => {
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-
-        if (menuToggle && navLinks) {
-            // Ouvre ou ferme le menu au clic sur l'icône
-            menuToggle.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                menuToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
-            });
-
-            // Ferme automatiquement le menu quand on clique sur un lien (ex: Enjeux, Solution...)
-            navLinks.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navLinks.classList.remove('active');
-                    menuToggle.textContent = '☰';
-                });
-            });
-        }
-    });
-
-
-
 verifierLot("GWID-2026-MBM-0001");
 
 const demoForm = document.getElementById("demoForm");
@@ -79,21 +55,3 @@ demoForm.addEventListener("submit", (e) => {
     formMessage.textContent = "✅ Merci ! Votre demande d'accès pilote GWID a bien été enregistrée.";
     demoForm.reset();
 });
-
-
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-    }
-
-
