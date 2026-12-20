@@ -52,55 +52,59 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="container hero-grid">
-            <div>
-                <span class="badge" style="display:inline-flex;align-items:center;gap:8px;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    Innovation Forestière • Pilote Mbalmayo
-                </span>
+<section class="hero">
+    <div class="container">
+        
+        <!-- IMAGE AU-DESSUS DU HERO (WIDTH 80% & MARGIN AUTO) -->
+        <div class="hero-visual">
+            <img src="{{ url_for('static', filename='images/GWD/forestier.jpg') }}" 
+                 alt="Technicien forestier scannant un lot de bois à Mbalmayo" 
+                 class="hero-img">
 
-                <h1>Avec GWID, on ne suit pas seulement du bois. <span>On suit la confiance.</span></h1>
-                <p>La première plateforme intelligente de traçabilité des flux de bois au Cameroun. Fonctionne <strong>100% hors connexion</strong> en forêt, géolocalise chaque étape par QR code et garantit la conformité internationale (EUDR, APV-FLEGT).</p>
-
-                <div class="hero-actions">
-                    <a href="{{url_for('verification_utilisateurs')}}" class="btn btn-primary">vérifivations des utlisateurs valides </a>
-                    <a href="{{url_for('connect')}}" class="btn btn-outline">Se connecter</a>
-                    <a href="#verifier" class="btn btn-outline" style="border-color:var(--border);color:var(--text);">Tester le scan QR</a>
-                </div>
-
-                <div class="hero-stats">
-                    <div>
-                        <strong>&lt; 30 sec</strong>
-                        <span>Contrôle d'un lot</span>
-                    </div>
-                    <div>
-                        <strong>100% Offline</strong>
-                        <span>Zéro perte en forêt</span>
-                    </div>
-                    <div>
-                        <strong>-80%</strong>
-                        <span>D'erreurs de saisie</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <img src="static/images/GWD/forestier.jpg" alt="Technicien forestier scannant un lot de bois à Mbalmayo" class="hero-img">
-                <div class="floating-card">
-                    <span class="status-dot green"></span>
-                
-                    <div >
-                        <strong style="display:block;font-size:0.9rem;color:var(--dark);">Lot #GWID-2026-MBM-0001</strong>
-                        <span style="font-size:0.8rem;color:var(--text-light);">Essence : Ayous (24.5 m³) • Légalité Vérifiée</span>
-                    </div>
+            <div class="floating-card">
+                <span class="status-dot green"></span>
+                <div>
+                    <strong>Lot #GWID-2026-MBM-0001</strong><br>
+                    <small>Essence : Ayous (24.5 m³) • Légalité Vérifiée</small>
                 </div>
             </div>
         </div>
-    </section>
+
+        <!-- CONTENU DU HERO EN DESSOUS -->
+        <div class="hero-content-center">
+            <span class="badge">Innovation Forestière • Pilote Mbalmayo</span>
+            <h1>Avec GWID, on ne suit pas seulement du bois. <span>On suit la confiance.</span></h1>
+            <p>
+                La première plateforme intelligente de traçabilité des flux de bois au Cameroun. 
+                Fonctionne <strong>100% hors connexion</strong> en forêt, géolocalise chaque étape par QR code 
+                et garantit la conformité internationale (EUDR, APV-FLEGT).
+            </p>
+
+            <div class="hero-actions">
+                <a href="/verify" class="btn btn-primary">vérifivations des utlisateurs valides</a>
+                <a href="/login" class="btn btn-outline">Se connecter</a>
+                <a href="#simulateur" class="btn btn-outline">Tester le scan QR</a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>&lt; 30 sec</strong>
+                    <span>Contrôle d'un lot</span>
+                </div>
+                <div>
+                    <strong>100% Offline</strong>
+                    <span>Zéro perte en forêt</span>
+                </div>
+                <div>
+                    <strong>-80%</strong>
+                    <span>D'erreurs de saisie</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
 
     <!-- ENJEUX -->
     <section id="enjeux" class="section">
